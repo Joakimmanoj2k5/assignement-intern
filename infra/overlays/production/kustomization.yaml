@@ -1,0 +1,40 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+  - hpa-worker.yaml
+
+patches:
+  - target:
+      kind: Deployment
+      name: backend
+    patch: |
+      - op: replace
+        path: /spec/replicas
+        value: 3
+  - target:
+      kind: Deployment
+      name: frontend
+    patch: |
+      - op: replace
+        path: /spec/replicas
+        value: 3
+  - target:
+      kind: Deployment
+      name: worker
+    patch: |
+      - op: replace
+        path: /spec/replicas
+        value: 3
+
+images:
+  - name: ai-task-backend
+    newName: docker.io/yourusername/ai-task-backend
+    newTag: prod-latest
+  - name: ai-task-worker
+    newName: docker.io/yourusername/ai-task-worker
+    newTag: prod-latest
+  - name: ai-task-frontend
+    newName: docker.io/yourusername/ai-task-frontend
+    newTag: prod-latest

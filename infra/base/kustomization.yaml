@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: ai-task-platform
+
+resources:
+  - namespace.yaml
+  - configmap-secret.yaml
+  - mongodb/mongodb.yaml
+  - redis/redis.yaml
+  - backend/backend.yaml
+  - worker/worker.yaml
+  - frontend/frontend.yaml
+  - ingress.yaml
+
+commonLabels:
+  app.kubernetes.io/part-of: ai-task-platform
